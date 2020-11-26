@@ -44,4 +44,12 @@ query {
 }
 ```
 
-This aggregate of queries has many advantages: it consolidates network requests sent to remote servers, and apps with synchronous execution have the opportunity to batch behaviors within the single executable operation. GraphQL Tools' [batch-execute](https://github.com/ardatan/graphql-tools/tree/master/packages/batch-execute) package handles all the logistics of remapping batched field aliases and resulting errors.
+This aggregate of queries has many advantages: it consolidates network requests sent to remote servers, and apps with synchronous execution have the opportunity to batch behaviors within the single executable operation. GraphQL Tools' [batch-execute](https://github.com/ardatan/graphql-tools/tree/master/packages/batch-execute) package handles all the logistics of remapping batched field aliases and any resulting errors.
+
+## Why use both?
+
+It's easy to assume that query batching eliminates the need for array batching. However, there is distinct value in using both in tandem together.
+
+- Array batching optimizes **gateway execution performance**. Each time the gateway schema delegates (or, proxies) down to a subschema, there are associated overhead costs. The delegation process must filter the request selection to match the subschema, remap abstract types, etc. Given an array of 10 records to fetch data for, it's far better to perform this delegation process once for the set rather than repeating it for each record.
+
+- Query batching optimizes **networking and subservice performance**. Once delegations have been initiated (ideally as few as possible using array batching), query batching will consolidate all delegations into a single operation sent to the subschema. This optimizes networking with the subschema, and allows most applications to better streamline the processing of a single operation.
