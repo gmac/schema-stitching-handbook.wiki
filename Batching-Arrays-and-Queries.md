@@ -44,4 +44,4 @@ query {
 }
 ```
 
-This aggregate of queries has many advantages: it consolidates network requests sent to remote servers, and apps with synchronous execution have the opportunity to batch behaviors within the single executable operation. GraphQL Tools' [batch-execute](https://github.com/ardatan/graphql-tools/tree/master/packages/batch-execute) package automatically interprets batched field aliases and remaps resulting errors.
+This aggregate of queries has many advantages: it consolidates network requests sent to remote servers, and apps with synchronous execution have the opportunity to batch behaviors within the single executable operation. GraphQL Tools' [batch-execute](https://github.com/ardatan/graphql-tools/tree/master/packages/batch-execute) package handles all the logistics of remapping batched field aliases and resulting errors.
