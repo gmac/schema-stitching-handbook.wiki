@@ -10,7 +10,7 @@ query { product(id: 2) { name } }
 query { product(id: 5) { name } }
 ```
 
-However, this is pretty inefficient (if this looks like an N+1 query, that's because it is). Each query must be delegated, resolved, and call the database individually. This would be significantly more efficient to resolve all of these records at once using an array service:
+However, this is pretty inefficient (yes, this is absolutely an N+1 query). Each query must be delegated, resolved, and call the database individually. This would be significantly more efficient to resolve all of these records at once using an array service:
 
 ```graphql
 # products(ids: [Int!]!): [Product]!
