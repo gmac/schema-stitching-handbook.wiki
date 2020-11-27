@@ -18,7 +18,7 @@ However, this is pretty inefficient (yes, this is absolutely an N+1 query). Each
 query { products(ids: [1, 2, 5]) { name } }
 ```
 
-That, in a nutshell, is array batching. Rather than performing a delegation for each record in a list, we'd prefer to perform one delegation _total_ on behalf of the entire list.
+That, in a nutshell, is array batching. Rather than performing a delegation for each record in a list, we'll perform one delegation _total_ on behalf of the entire list.
 
 ## What is Query Batching?
 
