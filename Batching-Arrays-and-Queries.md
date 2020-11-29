@@ -40,7 +40,7 @@ query {
   products_0: products(ids: [1, 2, 5]) { name }
   seller_0: seller(id: 7) { name }
   seller_1: seller(id: 8) { name }
-  buyer_id: buyer(id: 9) { name }
+  buyer_0: buyer(id: 9) { name }
 }
 ```
 
