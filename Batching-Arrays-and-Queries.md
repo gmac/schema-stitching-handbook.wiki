@@ -22,7 +22,7 @@ That, in a nutshell, is array batching. Rather than performing a delegation for 
 
 ## What is Query Batching?
 
-Query batching is a high-level strategy for combining all queries performed during an execution cycle into one GraphQL operation sent to a subschema. This will combine both array-batched and single-record queries performed across GraphQL types into one operation that executes all at once.
+Batch execution, also known as "query batching", is a high-level strategy for combining all queries performed during an execution cycle into one GraphQL operation sent to a subschema. This will combine both array-batched and single-record queries performed across GraphQL types into one operation that executes all at once.
 
 For example, given the following queries generated during an execution cycle:
 
