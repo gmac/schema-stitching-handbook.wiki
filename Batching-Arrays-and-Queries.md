@@ -44,6 +44,8 @@ query {
 }
 ```
 
+A batching executor keeps track of the root aliases used for each operation in the batched set, and handles unpacking the results into their original requests.
+
 This aggregate of queries has many advantages: it consolidates network requests sent to remote servers, and apps with synchronous execution have the opportunity to batch behaviors within the single executable operation. GraphQL Tools' [batch-execute](https://github.com/ardatan/graphql-tools/tree/master/packages/batch-execute) package handles all the logistics of remapping batched field aliases and any resulting errors.
 
 ## Why use both?
